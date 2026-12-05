@@ -1,0 +1,92 @@
+
+import java.util.Scanner;
+
+class Quadrilateral {
+    public void showDescription() {
+        System.out.println("- is quadrilateral");
+    }
+}
+
+class Parallelogram extends Quadrilateral {
+    public void showDescription() {
+        System.out.println("- has 2 pairs of parallel sides");
+        super.showDescription();
+    }
+}
+
+class Rectangle extends Parallelogram {
+    public void showDescription() {
+        System.out.println("- has 4 right angles");
+        super.showDescription();
+    }
+}
+
+class Square extends Rectangle {
+    public void showDescription() {
+        System.out.println("- has 4 equal sides");
+        super.showDescription();
+    }
+}
+
+class Rhombus extends Parallelogram {
+    public void showDescription() {
+        System.out.println("- has 4 congruent sides");
+        super.showDescription();
+    }
+}
+
+class Trapezoid extends Quadrilateral {
+    public void showDescription() {
+        System.out.println("- has 1 pair of parallel sides");
+        super.showDescription();
+    }
+}
+
+public class RunQuad {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Select from the following:");
+        System.out.println("R - Rectangle");
+        System.out.println("S - Square");
+        System.out.println("P - Parallelogram");
+        System.out.println("H - Rhombus");
+        System.out.println("T - Trapezoid");
+
+        System.out.print("Enter your choice: ");
+        String choice = input.nextLine().trim();
+
+        if (choice.equalsIgnoreCase("R")) {
+            System.out.println("\nA rectangle:");
+            Rectangle rectangle = new Rectangle();
+            rectangle.showDescription();
+
+        } else if (choice.equalsIgnoreCase("S")) {
+            System.out.println("\nA square:");
+            Square square = new Square();
+            square.showDescription();
+
+        } else if (choice.equalsIgnoreCase("P")) {
+            System.out.println("\nA parallelogram:");
+            Parallelogram parallelogram = new Parallelogram();
+            parallelogram.showDescription();
+
+        } else if (choice.equalsIgnoreCase("H")) {
+            System.out.println("\nA rhombus:");
+            Rhombus rhombus = new Rhombus();
+            rhombus.showDescription();
+
+        } else if (choice.equalsIgnoreCase("T")) {
+            System.out.println("\nA trapezoid:");
+            Trapezoid trapezoid = new Trapezoid();
+            trapezoid.showDescription();
+
+        } else {
+            System.out.println("Invalid choice.");
+        }
+
+        input.close();
+    }
+}
